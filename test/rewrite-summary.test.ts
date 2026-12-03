@@ -25,10 +25,10 @@ describe("rewriteAllSummary", () => {
     );
   });
 
-  it("counts the problems a rewrite left behind", () => {
+  it("counts the issues a rewrite left behind", () => {
     assert.equal(
       rewriteAllSummary([{ ...rewrite(true), after: [1] }]).message,
-      "Rewrote 1 part. 1 problem left.",
+      "Rewrote 1 part. 1 issue left.",
     );
   });
 
