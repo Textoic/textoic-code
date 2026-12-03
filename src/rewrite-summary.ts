@@ -44,7 +44,7 @@ export const rewriteAllSummary = <T extends Judged>(
   }
 
   const after = sumOf(passed, (item) => item.after.length);
-  const left = after === 0 ? "" : ` ${plural(after, "problem")} left.`;
+  const left = after === 0 ? "" : ` ${plural(after, "issue")} left.`;
   return {
     passed,
     message: `Rewrote ${plural(passed.length, "part")}.${left}${skippedNote(rejected)}${costNote(rewrites)}`,

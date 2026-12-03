@@ -1,15 +1,20 @@
 # Textoic for VS Code
 
-Textoic lints English prose in your Markdown and plain-text files as you type,
-the way eslint lints code. It flags clichés, filler, hedges, passives, "very
-X" where a stronger word exists, and words that give away machine-written
-text. Where a rule has a replacement, it offers it as a quick fix.
+Textoic finds the words and sentence shapes that make writing padded, vague
+or machine-made, and suggests fixes. This extension lints English prose in
+your Markdown and plain-text files as you type, the way eslint lints code: it
+flags clichés, filler, hedges, passives, "very X" where a stronger word
+exists, stock AI sentence shapes, and words that give away machine-written
+text. Where a rule has a replacement, it offers it as a quick fix. Every rule,
+with examples, is listed at [textoic.com/rules](https://textoic.com/rules).
 
-It runs on your machine. The rules come from
+It is free and open source, and it runs on your machine. The rules come from
 [enlint](https://github.com/Textoic/enlint), the parser from
 [artisan](https://github.com/Textoic/artisan), and the language server from
 [enlint-lsp](https://github.com/Textoic/enlint-lsp). Nothing leaves VS Code
-unless you ask for an AI rewrite.
+unless you ask for an AI rewrite, and then it goes to the model you chose:
+Copilot, a local model in Ollama, or OpenRouter with your own key. Textoic
+lints each rewrite before it shows it to you.
 
 ## Install
 
@@ -20,7 +25,7 @@ and run `code --install-extension textoic-code-<version>.vsix`, or use
 
 ## What you get
 
-- **Problems as you type.** The file is linted when it opens and again 750 ms
+- **Issues as you type.** The file is linted when it opens and again 750 ms
   after you stop typing. Only the paragraphs you changed are parsed again.
 - **Quick fixes** for every replacement a rule offers (`Ctrl+.` on the
   squiggle).
@@ -32,7 +37,7 @@ and run `code --install-extension textoic-code-<version>.vsix`, or use
   group's row. Each issue has buttons to rewrite it with AI, ignore that one
   instance, ignore the case everywhere, or turn the rule off.
 - **Ignore one instance.** *Ignore this instance* in the quick fixes or the
-  Issues panel hides that problem in that sentence of that file, and nowhere
+  Issues panel hides that issue in that sentence of that file, and nowhere
   else. Textoic keeps the list in the workspace, and it lapses when you edit
   the sentence. **Textoic: Restore Ignored Instances in This File** brings
   them back.
@@ -47,9 +52,9 @@ and run `code --install-extension textoic-code-<version>.vsix`, or use
   Copilot's, or any provider you added to the Chat view), a local model in
   [Ollama](https://ollama.com), or a hosted one through
   [OpenRouter](https://openrouter.ai). Textoic sends the
-  paragraph and the problems in it, along with its style guide, then lints the answer. A
+  paragraph and the issues in it, along with its style guide, then lints the answer. A
   rewrite that comes back empty, cut off, far longer or shorter, or with more
-  problems than it started with is flagged before you see it. Every rewrite
+  issues than it started with is flagged before you see it. Every rewrite
   opens as a diff, and nothing changes until you apply it.
 - **Apply all** from the quick fixes (for one case such as "dirty", for a
   rule, or for the whole file), from the check-all button on a rule or case in
@@ -59,7 +64,7 @@ and run `code --install-extension textoic-code-<version>.vsix`, or use
   parts that still have issues with the model.
 - **Rewrite all issues at once** with **Rewrite all issues with AI** in the
   editor's context menu or the command palette. Textoic packs the paragraphs
-  with problems into parts of about 500 words, rewrites each part, checks each
+  with issues into parts of about 500 words, rewrites each part, checks each
   answer on its own, and shows the ones that passed in a single diff. It skips
   a part whose rewrite failed the check and tells you why.
 
@@ -70,7 +75,7 @@ Textoic. VS Code keeps that slot for AI actions through an API that only
 Microsoft's own extensions may use, so Textoic cannot put its rewrite there.
 Set `textoic.rewrite.provider` to `vscode` instead: **Rewrite this passage
 with AI** then runs on the same model Copilot uses, with Textoic's style guide
-and the problems in the paragraph, and the linter checks the answer before
+and the issues in the paragraph, and the linter checks the answer before
 you see it. VS Code asks once for your consent to let Textoic use the model.
 
 A rewrite runs in the background. Cancel it from its progress notification.
