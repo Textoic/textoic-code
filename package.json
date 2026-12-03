@@ -420,7 +420,7 @@
   "dependencies": {
     "@textoic/enlint": "^0.2.1",
     "@textoic/enlint-lsp": "^0.2.1",
-    "vscode-languageclient": "10.1.2"
+    "vscode-languageclient": "12.0.0"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
@@ -434,5 +434,10 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0",
     "vscode-jsonrpc": "^9.0.2"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.10"
+    }
   }
 }

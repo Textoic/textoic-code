@@ -141,3 +141,14 @@ problems asked for. The edit carries `needsConfirmation`, so VS Code shows the
 diff and the user accepts or discards it. A rewrite the server rejected (empty,
 cut off, out of proportion, or with more problems) needs a second click,
 "Preview anyway", with the reason shown.
+
+### 2026-12-03, language client 12 and a minimatch override
+
+npm audit reported a moderate advisory in minimatch 7.0.0 to 11.0.7 (a denial
+of service through brace patterns, and a wrong `escape()`). Two packages pulled
+it in. vscode-languageclient 12 depends on a fixed minimatch, so the client
+moved from 10.1.2 to 12. The API this extension calls did not change. The other
+was @vscode/vsce, the packaging tool, which never ships in the extension; an
+npm `overrides` entry gives it minimatch 11.0.10 until vsce raises its own
+range. Checked by installing the packaged .vsix into a separate VS Code profile:
+the server started and the editor showed the expected issues.
