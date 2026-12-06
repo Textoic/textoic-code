@@ -9,8 +9,8 @@ export const readSettings = (): ExtensionSettings => {
   return {
     enable: config.get("enable", true),
     languages: config.get("languages", ["markdown", "plaintext"]),
-    extends: config.get("extends", "recommended"),
-    locale: config.get("locale", "en-US"),
+    extends: config.get("extends", "human"),
+    locale: config.get("locale", "auto"),
     rules: config.get("rules", {}),
     debounceMs: config.get("debounceMs", 750),
     rewrite: {

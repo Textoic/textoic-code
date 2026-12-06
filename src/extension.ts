@@ -1,4 +1,8 @@
-import { Commands } from "@textoic/enlint-lsp/protocol";
+import {
+  Commands,
+  Methods,
+  type LintStats,
+} from "@textoic/enlint-lsp/protocol";
 import {
   commands,
   workspace,
@@ -24,6 +28,7 @@ import {
   setOpenRouterKey,
 } from "./commands.js";
 import { applyAll } from "./apply-all.js";
+import { createDialectStatus } from "./dialect-status.js";
 import { readSettings } from "./configuration.js";
 import { IgnoredInstanceStore } from "./ignored-instances.js";
 import { registerIssuesView } from "./issues-view.js";
@@ -63,6 +68,8 @@ const clientOptions = (settings: ExtensionSettings): LanguageClientOptions => ({
 
 let client: LanguageClient | undefined;
 
+let dialectStatus: ReturnType<typeof createDialectStatus> | undefined;
+
 const startClient = async (context: ExtensionContext) => {
   const settings = readSettings();
   if (!settings.enable) {
@@ -74,6 +81,9 @@ const startClient = async (context: ExtensionContext) => {
     "Textoic",
     serverOptions(context),
     clientOptions(settings),
+  );
+  client.onNotification(Methods.lintStats, (stats: LintStats) =>
+    dialectStatus?.update(stats),
   );
   await client.start();
 };
@@ -161,12 +171,14 @@ const registerCommands = (
 export const activate = async (context: ExtensionContext) => {
   const store = new IgnoredInstanceStore(context.workspaceState);
   instances = store;
+  dialectStatus = createDialectStatus();
   context.subscriptions.push(
     ...registerCommands(context, store),
     ...registerIssuesView(context.workspaceState),
     store.onDidChange(() => pushSettings(readSettings())),
     registerRewritePreview(),
     onSettingsChange(context),
+    dialectStatus.disposable,
   );
   await startClient(context);
 };

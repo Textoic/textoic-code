@@ -7,19 +7,15 @@
   "properties": {
     "extends": {
       "type": "string",
-      "enum": [
-        "recommended",
-        "all"
-      ],
-      "default": "recommended"
+      "enum": ["human", "ai", "all", "recommended"],
+      "default": "human",
+      "description": "The preset to start from: human (your own writing), ai (editing model-written text), all (every rule). recommended is the old name of human."
     },
     "locale": {
       "type": "string",
-      "enum": [
-        "en-US",
-        "en-GB"
-      ],
-      "default": "en-US"
+      "enum": ["auto", "en-US", "en-GB", "en-CA", "en-AU"],
+      "default": "auto",
+      "description": "The dialect no-mixed-dialects enforces. auto picks the one that gives the fewest issues."
     },
     "rules": {
       "type": "object",
@@ -29,13 +25,7 @@
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -44,13 +34,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -59,55 +43,14 @@
                 }
               ]
             }
-          ]
-        },
-        "no-bad-sentence-structures": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ]
+          ],
+          "description": "Absolute phrases: Putting a participle phrase before the main sentence. Human writing: off; AI editing: warn."
         },
         "no-bad-words": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -116,13 +59,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -139,19 +76,39 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Bad words: Clichés, filler, hedges and words common in AI writing. Human writing: warn; AI editing: warn."
+        },
+        "no-convoluted-sentences": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Convoluted sentences: More than three clause joins in one sentence. Human writing: info; AI editing: info."
         },
         "no-explained-antonyms": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -160,13 +117,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -183,19 +134,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Explained antonyms: “not X” where there's a better word to say the same. Human writing: warn; AI editing: warn."
         },
         "no-explained-intensifiers": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -204,13 +150,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -227,19 +167,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Explained intensifiers: “very X” where there's a better word to say the same. Human writing: warn; AI editing: warn."
         },
         "no-high-lexical-density": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -248,13 +183,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -276,19 +205,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "High lexical density: Long, noun-heavy sentences with several nominalizations. Human writing: info; AI editing: info."
         },
         "no-mixed-dialects": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -297,13 +221,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -312,19 +230,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Mixed dialects: British and American spellings in the same text. Human writing: warn; AI editing: warn."
         },
         "no-negated-contrasts": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -333,13 +246,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -348,19 +255,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Negated contrasts: Defining something by what it is not. Human writing: off; AI editing: warn."
         },
         "no-nested-clauses": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -369,13 +271,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -384,19 +280,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Nested clauses: Clauses stacked between a subject and its verb. Human writing: info; AI editing: info."
         },
         "no-noun-clusters": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -405,13 +296,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -420,19 +305,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Noun clusters: Four or more nouns in a row. Human writing: info; AI editing: info."
         },
         "no-passive-sentences": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -441,13 +321,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -456,19 +330,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Passive sentences: Full passives, with an active rewrite. Human writing: warn; AI editing: warn."
         },
         "no-similes": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -477,13 +346,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -492,19 +355,14 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Similes: Comparisons with “like” or “as”. Human writing: off; AI editing: info."
         },
         "no-special-punctuation": {
           "anyOf": [
             {
               "type": "string",
-              "enum": [
-                "off",
-                "hint",
-                "info",
-                "warn",
-                "error"
-              ]
+              "enum": ["off", "hint", "info", "warn", "error"]
             },
             {
               "type": "array",
@@ -513,13 +371,7 @@
               "items": [
                 {
                   "type": "string",
-                  "enum": [
-                    "off",
-                    "hint",
-                    "info",
-                    "warn",
-                    "error"
-                  ]
+                  "enum": ["off", "hint", "info", "warn", "error"]
                 },
                 {
                   "type": "object",
@@ -528,7 +380,533 @@
                 }
               ]
             }
-          ]
+          ],
+          "description": "Special punctuation: Em and en dashes between words. Human writing: info; AI editing: info."
+        },
+        "no-unmarked-relatives": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Unmarked relatives: A noun with a relative clause standing alone as a sentence, with no main verb. Human writing: off; AI editing: info."
+        },
+        "no-not-just-but": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Not just X but Y: “Not just X, but Y” building a contrast the content does not need. Human writing: off; AI editing: warn."
+        },
+        "no-teasers": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Teasers: Announcing an idea and praising it before giving it. Human writing: off; AI editing: warn."
+        },
+        "no-announcements": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Announcements: “Here's X:” in place of the thing itself. Human writing: off; AI editing: warn."
+        },
+        "no-which-tails": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Commenting tails: A “, which…” tail that comments on its own sentence. Human writing: off; AI editing: warn."
+        },
+        "no-precise-figures": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Spurious precision: Figures given to more digits than the point needs. Human writing: off; AI editing: warn."
+        },
+        "no-can-cannot": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Can, then can't: A “can” set against a “can't” for effect. Human writing: off; AI editing: warn."
+        },
+        "no-split-contrasts": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Deny, then assert: “Not X. It's Y” split over two sentences. Human writing: off; AI editing: warn."
+        },
+        "no-reasoned-echoes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Circular reasons: A reason that repeats the claim it supports. Human writing: off; AI editing: warn."
+        },
+        "no-staccato-runs": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Clipped runs: Three or more clipped sentences in a row. Human writing: off; AI editing: warn."
+        },
+        "no-parallel-pairs": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Slogan pairs: Two short sentences built on one mould. Human writing: off; AI editing: warn."
+        },
+        "no-verdict-closers": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Verdict closers: A paragraph that ends on a short, quotable verdict. Human writing: off; AI editing: warn."
+        },
+        "no-hindsight-closers": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "“To begin with” stings: A sentence that ends on “to begin with” or “in the first place”. Human writing: off; AI editing: warn."
+        },
+        "no-past-clefts": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Reveal frames: “X is the one that…” holding the point back for a reveal. Human writing: off; AI editing: warn."
+        },
+        "no-vague-actors": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Unnamed somebody: “Somebody” or “someone” in place of a named actor. Human writing: off; AI editing: warn."
+        },
+        "no-named-feelings": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Named feelings: Naming a feeling instead of showing it. Human writing: off; AI editing: warn."
+        },
+        "no-answered-questions": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Self-answered questions: A question asked only to be answered at once. Human writing: off; AI editing: warn."
+        },
+        "no-staged-examples": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Staged examples: An example staged as an order to the reader. Human writing: off; AI editing: warn."
+        },
+        "no-repeated-openers": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Repeated openers: Three or more sentences in a row that open the same way. Human writing: off; AI editing: warn."
+        },
+        "no-triads": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "Rule of three: Three describing words in a row. Human writing: off; AI editing: warn."
+        },
+        "no-bad-sentence-structures": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["off", "hint", "info", "warn", "error"]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "string",
+                  "enum": ["off", "hint", "info", "warn", "error"]
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              ]
+            }
+          ],
+          "description": "The old name for the sentence-structure rules that are now separate. Its setting applies to each of them."
         }
       }
     }

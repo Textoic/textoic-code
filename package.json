@@ -278,23 +278,37 @@
         "textoic.extends": {
           "type": "string",
           "enum": [
-            "recommended",
-            "all"
+            "human",
+            "ai",
+            "all",
+            "recommended"
           ],
-          "default": "recommended",
+          "default": "human",
           "enumDescriptions": [
-            "The rules enlint turns on by default.",
-            "Every rule."
+            "Human writing: for your own drafts. Leaves out the rules aimed at AI mannerisms.",
+            "AI editing: adds the rules that catch the habits of model-written text.",
+            "Every rule.",
+            "The old name of the Human writing preset."
           ],
           "description": "The rule preset your settings start from."
         },
         "textoic.locale": {
           "type": "string",
           "enum": [
+            "auto",
             "en-US",
-            "en-GB"
+            "en-GB",
+            "en-CA",
+            "en-AU"
           ],
-          "default": "en-US",
+          "default": "auto",
+          "enumDescriptions": [
+            "Detect it from the text: the dialect that gives the fewest mixed-dialect issues. The status bar shows the one picked.",
+            "American English.",
+            "British English.",
+            "Canadian English.",
+            "Australian English."
+          ],
           "description": "The English dialect no-mixed-dialects enforces."
         },
         "textoic.rules": {
@@ -418,8 +432,8 @@
     "vscode:prepublish": "npm run build"
   },
   "dependencies": {
-    "@textoic/enlint": "^0.2.1",
-    "@textoic/enlint-lsp": "^0.2.1",
+    "@textoic/enlint": "^0.3.0",
+    "@textoic/enlint-lsp": "^0.3.0",
     "vscode-languageclient": "12.0.0"
   },
   "devDependencies": {

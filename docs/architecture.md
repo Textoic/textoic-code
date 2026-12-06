@@ -3,6 +3,29 @@
 The only place in this repository for prose about the code. Newest entries at
 the top, dated, one finding each.
 
+## 2026-12-06, presets, dialect detection and grouped rules
+
+enlint 0.3.0 splits the rules into two presets, `human` (the default) and
+`ai`, and enlint-lsp 0.3.0 can detect the dialect. `textoic.extends` now
+offers both presets, with `all` and the old `recommended` kept so that
+existing settings stay valid. `recommended` means the same as `human`.
+`textoic.locale` defaults to `auto`, which lets the server pick the dialect
+with the fewest mixed-dialect issues.
+
+The server reports the dialect it used in its `enlint/lintStats`
+notification. The extension shows it in a status bar item, for example
+"British English (detected)". Clicking the item opens the `textoic.locale`
+setting.
+
+Textoic: Manage Rules groups rules under "Sentence structure" and "Words and
+phrases", and shows "preset (info)" for a rule the user has not set. Picking
+the preset entry removes the user's own level.
+
+`schemas/textoic.config.schema.json` was regenerated from the enlint catalog
+with a throwaway script. It keeps `no-bad-sentence-structures`, now split into
+separate rules, so an old config still validates; enlint-lsp applies its
+setting to each new rule.
+
 ## Log
 
 ### 2026-09-30, "Apply all" asks the server for the fixes and applies them itself

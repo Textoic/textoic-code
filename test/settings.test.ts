@@ -13,7 +13,7 @@ const settings = (
 ): ExtensionSettings => ({
   enable: true,
   languages: ["markdown"],
-  extends: "recommended",
+  extends: "human",
   locale: "en-GB",
   rules: { "no-similes": "off" },
   debounceMs: 500,
@@ -29,7 +29,7 @@ describe("clientSettingsOf", () => {
   it("passes the rule config and turns the rewrite action on with a provider", () => {
     assert.deepEqual(clientSettingsOf(settings({ provider: "ollama" })), {
       config: {
-        extends: "recommended",
+        extends: "human",
         locale: "en-GB",
         rules: { "no-similes": "off" },
       },

@@ -88,8 +88,8 @@ asks whether to apply it. Nothing changes until you pick **Apply**.
 | --------------------------- | ------------------------- | ------------------------------------------------------- |
 | `textoic.enable`            | `true`                    | Lint at all                                             |
 | `textoic.languages`         | `["markdown","plaintext"]`| Language ids to lint                                    |
-| `textoic.extends`           | `recommended`             | Start from enlint's defaults, or `all` rules            |
-| `textoic.locale`            | `en-US`                   | The dialect `no-mixed-dialects` enforces                |
+| `textoic.extends`           | `human`                   | Preset: `human` for your own writing, `ai` for model text |
+| `textoic.locale`            | `auto`                    | Dialect for `no-mixed-dialects`; `auto` detects it       |
 | `textoic.rules`             | `{}`                      | Per-rule severity and ignored cases (see below)         |
 | `textoic.debounceMs`        | `750`                     | Delay after the last keystroke                          |
 | `textoic.rewrite.provider`  | `off`                     | `vscode`, `ollama`, `openrouter`, or `off`              |
@@ -117,7 +117,7 @@ your user settings; VS Code validates it as you edit it.
 
 ```json
 {
-  "extends": "recommended",
+  "extends": "human",
   "locale": "en-GB",
   "rules": { "no-mixed-dialects": "warn" }
 }
