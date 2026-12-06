@@ -458,31 +458,6 @@
           ],
           "description": "Teasers: Announcing an idea and praising it before giving it. Human writing: off; AI editing: warn."
         },
-        "no-announcements": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Announcements: “Here's X:” in place of the thing itself. Human writing: off; AI editing: warn."
-        },
         "no-which-tails": {
           "anyOf": [
             {
@@ -558,81 +533,6 @@
           ],
           "description": "Can, then can't: A “can” set against a “can't” for effect. Human writing: off; AI editing: warn."
         },
-        "no-split-contrasts": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Deny, then assert: “Not X. It's Y” split over two sentences. Human writing: off; AI editing: warn."
-        },
-        "no-reasoned-echoes": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Circular reasons: A reason that repeats the claim it supports. Human writing: off; AI editing: warn."
-        },
-        "no-staccato-runs": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Clipped runs: Three or more clipped sentences in a row. Human writing: off; AI editing: warn."
-        },
         "no-parallel-pairs": {
           "anyOf": [
             {
@@ -658,31 +558,6 @@
           ],
           "description": "Slogan pairs: Two short sentences built on one mould. Human writing: off; AI editing: warn."
         },
-        "no-verdict-closers": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Verdict closers: A paragraph that ends on a short, quotable verdict. Human writing: off; AI editing: warn."
-        },
         "no-hindsight-closers": {
           "anyOf": [
             {
@@ -707,81 +582,6 @@
             }
           ],
           "description": "“To begin with” stings: A sentence that ends on “to begin with” or “in the first place”. Human writing: off; AI editing: warn."
-        },
-        "no-past-clefts": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Reveal frames: “X is the one that…” holding the point back for a reveal. Human writing: off; AI editing: warn."
-        },
-        "no-vague-actors": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Unnamed somebody: “Somebody” or “someone” in place of a named actor. Human writing: off; AI editing: warn."
-        },
-        "no-named-feelings": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": ["off", "hint", "info", "warn", "error"]
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
-              "items": [
-                {
-                  "type": "string",
-                  "enum": ["off", "hint", "info", "warn", "error"]
-                },
-                {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": true
-                }
-              ]
-            }
-          ],
-          "description": "Named feelings: Naming a feeling instead of showing it. Human writing: off; AI editing: warn."
         },
         "no-answered-questions": {
           "anyOf": [
