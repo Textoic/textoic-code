@@ -2,7 +2,7 @@
   "name": "textoic-code",
   "displayName": "Textoic: prose linter",
   "description": "Finds the words and sentence shapes that make writing padded, vague or machine-made, as you type in Markdown and plain text. Free, open source and local, with quick fixes and optional AI rewrites through Copilot, Ollama or OpenRouter that are checked before you see them.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "LuisFominaya",
   "icon": "media/icon.png",
   "galleryBanner": {
