@@ -18,7 +18,10 @@ lints each rewrite before it shows it to you.
 
 ## Install
 
-Until the extension is on the Marketplace, download `textoic-code-<version>.vsix`
+Search for Textoic in the Extensions view, or run
+`code --install-extension LuisFominaya.textoic-code`.
+
+To install without the Marketplace, download `textoic-code-<version>.vsix`
 from the [latest release](https://github.com/Textoic/textoic-code/releases/latest)
 and run `code --install-extension textoic-code-<version>.vsix`, or use
 *Extensions: Install from VSIX…* in the command palette.
