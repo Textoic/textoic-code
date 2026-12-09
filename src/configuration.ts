@@ -17,6 +17,7 @@ export const readSettings = (): ExtensionSettings => {
       provider: config.get<RewriteProvider>("rewrite.provider", "off"),
       model: config.get("rewrite.model", ""),
       ollamaUrl: config.get("rewrite.ollamaUrl", "http://127.0.0.1:11434"),
+      styleGuidelines: config.get("rewrite.styleGuidelines", false),
     },
   };
 };

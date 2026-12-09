@@ -390,6 +390,11 @@
           "type": "string",
           "default": "http://127.0.0.1:11434",
           "description": "The Ollama server."
+        },
+        "textoic.rewrite.styleGuidelines": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Also apply the style guidelines. After the model fixes the issues, a second call rewrites only the sentences that show one of the habits in the Textoic style guide (see textoic.com/guidelines). Costs a second model call per passage."
         }
       }
     },
@@ -433,7 +438,7 @@
   },
   "dependencies": {
     "@textoic/enlint": "^0.3.0",
-    "@textoic/enlint-lsp": "^0.3.0",
+    "@textoic/enlint-lsp": "^0.3.3",
     "vscode-languageclient": "12.0.0"
   },
   "devDependencies": {

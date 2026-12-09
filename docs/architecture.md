@@ -3,6 +3,14 @@
 The only place in this repository for prose about the code. Newest entries at
 the top, dated, one finding each.
 
+## 2026-12-09, opt-in style guidelines on rewrites
+
+`textoic.rewrite.styleGuidelines` (off by default, shown as a checkbox in the
+settings) adds `guidelines: true` to both rewrite requests and to the VS Code
+language-model path. The server or `rewriteSpan` then applies the shared style
+guide to the fixed text in a second call. VS Code has no per-run dialog to put
+a box in, so the setting stands in for the site's unticked box.
+
 ## 2026-12-06, presets, dialect detection and grouped rules
 
 enlint 0.3.0 splits the rules into two presets, `human` (the default) and

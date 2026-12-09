@@ -32,6 +32,7 @@ import {
   serverLint,
   type ReadyChoice,
 } from "./commands.js";
+import { readSettings } from "./configuration.js";
 import { languageModelCompletion, modelFor } from "./language-model.js";
 import { offerRewrite } from "./rewrite-preview.js";
 import { rewriteAllSummary } from "./rewrite-summary.js";
@@ -73,7 +74,12 @@ const serverRewriteAll = async (
   try {
     const { rewrites } = await client.sendRequest<RewriteAllResult>(
       Methods.rewriteAll,
-      { uri, provider, scope },
+      {
+        uri,
+        provider,
+        scope,
+        guidelines: readSettings().rewrite.styleGuidelines,
+      },
       token,
     );
     return rewrites;
@@ -99,6 +105,7 @@ const languageModelRewriteAll = async (
     complete: languageModelCompletion(model, token),
     lint: serverLint(client, document, token),
     concurrency: 2,
+    guidelines: readSettings().rewrite.styleGuidelines,
     onProgress,
     scope,
   });

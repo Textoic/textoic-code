@@ -98,7 +98,7 @@ const serverRewrite = (
 ) =>
   client.sendRequest<RewriteResult>(
     Methods.rewrite,
-    { ...args, provider },
+    { ...args, provider, guidelines: readSettings().rewrite.styleGuidelines },
     token,
   );
 
@@ -144,7 +144,11 @@ const languageModelRewrite = async (
       start: document.offsetAt(asPosition(args.range.start)),
       end: document.offsetAt(asPosition(args.range.end)),
     },
-    { complete: languageModelCompletion(model, token), lint },
+    {
+      complete: languageModelCompletion(model, token),
+      lint,
+      guidelines: readSettings().rewrite.styleGuidelines,
+    },
   );
   const range = new Range(
     document.positionAt(result.start),

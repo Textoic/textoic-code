@@ -16,7 +16,12 @@ export type ExtensionSettings = {
   locale: string;
   rules: Record<string, RuleSetting>;
   debounceMs: number;
-  rewrite: { provider: RewriteProvider; model: string; ollamaUrl: string };
+  rewrite: {
+    provider: RewriteProvider;
+    model: string;
+    ollamaUrl: string;
+    styleGuidelines: boolean;
+  };
 };
 
 export type { ClientSettings };
