@@ -41,11 +41,7 @@ const levelLabel = (config: TextoicConfig, rule: RuleInfo) =>
     : currentSeverity(config, rule);
 
 const examplesOf = (rule: RuleInfo) =>
-  rule.examples
-    .map(({ text, suggestion }) =>
-      suggestion == null ? `“${text}”` : `“${text}” → ${suggestion}`,
-    )
-    .join("   ");
+  rule.examples.map(({ text, fixed }) => `“${text}” → “${fixed}”`).join("   ");
 
 const rulePick =
   (config: TextoicConfig) =>
