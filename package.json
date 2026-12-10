@@ -438,7 +438,7 @@
   },
   "dependencies": {
     "@textoic/enlint": "^0.3.3",
-    "@textoic/enlint-lsp": "^0.3.4",
+    "@textoic/enlint-lsp": "^0.3.5",
     "vscode-languageclient": "12.0.0"
   },
   "devDependencies": {
