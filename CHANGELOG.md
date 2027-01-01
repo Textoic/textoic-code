@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Grammar and spelling checks, on by default.
+- A retrained parser, which reads sentences more accurately, so some rules find different things. The extension is a few megabytes larger.
+- Ten rules are now off by default: convoluted sentences, lexical density, noun clusters, similes, unmarked relatives, "can/cannot" pairs, hindsight closers, answered questions, repeated openers and stacked hedges. Turn them on in the settings.
+- Passive sentences show an active version as an example and no longer have a one-click fix.
+- Fewer false alarms in several other rules.
+
 ## 0.2.0
 
 - New Issues panel in the secondary side bar, with two views: the issues in view as you scroll, or all issues grouped by rule, the biggest group first. Each issue can be rewritten, ignored once, ignored as a case, or have its rule turned off. Needs VS Code 1.106 or later.
